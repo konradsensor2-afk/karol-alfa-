@@ -28,7 +28,7 @@ def main():
     vin = ELM327._assemble(["014", "0: 49 02 01 5A 41 52", "1: 39 33 39 30 30 30 30",
                             "2: 30 31 32 33 34 35 36"])
     assert bytes(vin[0][3:]).decode() == "ZAR93900000123456"
-    print("OK – wszystkie testy przeszły")
+    print("OK – wszystkie testy przeszly")
 
 
 if __name__ == "__main__":
