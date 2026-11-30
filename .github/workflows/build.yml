@@ -1,0 +1,45 @@
+name: Build Windows 32-bit
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Python 3.11 (32-bit)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x86'
+
+      - name: Instalacja zależności
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Test trybu demo
+        run: python test_demo.py
+
+      - name: Budowanie exe
+        run: pyinstaller --onefile --windowed --name Diagnostica159 main.py
+
+      - name: Artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: Diagnostica159-win32
+          path: dist/Diagnostica159.exe
+
+      - name: Release (dla tagów v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Diagnostica159.exe
